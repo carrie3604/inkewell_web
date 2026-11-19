@@ -197,7 +197,7 @@ const pillars = [
 
 .hero-title {
   color: #ffffff;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 2px;
   font-size: 2.25rem;
 }
