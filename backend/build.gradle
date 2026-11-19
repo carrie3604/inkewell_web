@@ -1,0 +1,63 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.1.0'
+	id 'io.spring.dependency-management' version '1.1.7'
+	id 'com.github.node-gradle.node' version '7.1.0'
+}
+
+group = 'jw'
+version = '1.0.0'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+	compileOnly 'org.projectlombok:lombok:1.18.30'
+    annotationProcessor 'org.projectlombok:lombok:1.18.30'
+    
+    implementation 'org.xerial:sqlite-jdbc:3.45.1.0'
+    implementation('org.springframework.boot:spring-boot-starter-data-jpa') { exclude group: 'org.hibernate', module: 'hibernate-core' }
+    implementation("org.hibernate.orm:hibernate-community-dialects:7.4.5.Final")
+	
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
+
+node {
+    download = true
+    version = '24.18.0'
+    distBaseUrl = 'https://nodejs.org/dist'
+    nodeProjectDir = file("${project.projectDir}/../frontend")
+    npmInstallCommand = 'install'
+}
+
+task runViteDev(type: NpmTask) {
+    dependsOn npmInstall
+    args = ['run', 'dev']
+}
+task buildVite(type: NpmTask) {
+    dependsOn npmInstall
+    args = ['run', 'build']
+
+    doLast {
+        copy {
+            from '../frontend/dist'
+            into 'src/main/resources/static'
+        }
+    }
+}
+processResources.dependsOn(buildVite)
