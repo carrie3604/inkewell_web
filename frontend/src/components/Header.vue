@@ -14,7 +14,7 @@
 
         <span class="brand-wordmark d-flex flex-column">
           <span class="brand-name">Inkwell Jewelry</span>
-          <span class="brand-tagline">IKW JEWELRY | TAIWAN</span>
+          <span class="brand-tagline">IKW JEWELRY | GERMANY</span>
         </span>
       </RouterLink>
 
@@ -129,6 +129,8 @@
   letter-spacing: 0.2em;
   font-size: 0.8rem;
   text-transform: uppercase;
+  padding-left: 0.1rem;
+  padding-top: 0.3rem;
 }
 
 .nav-link {
