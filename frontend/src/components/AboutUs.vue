@@ -29,7 +29,7 @@ const pillars = [
       <!-- Hero -->
       <section class="hero-section">
         <img
-          src="/aboutUs/img-2.jpg"
+          src="/banner_natural.jpg"
           alt="Inkwell Fine Jewelry boutique"
           class="hero-img"
         />
@@ -48,7 +48,7 @@ const pillars = [
         <div class="row align-items-center g-5">
           <div class="col-12 col-lg-6">
             <img
-              src="/aboutUs/img-3.jpg"
+              src="/aboutUs/side.jpeg"
               alt="Inside the Inkwell Jewelry boutique"
               class="img-fluid intro-img"
             />
@@ -197,7 +197,7 @@ const pillars = [
 
 .hero-title {
   color: #ffffff;
-  font-weight: 400;
+  font-weight: 300;
   letter-spacing: 2px;
   font-size: 2.25rem;
 }

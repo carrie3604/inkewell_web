@@ -46,7 +46,7 @@
       </a>
     </div>
     <div class="col-12 col-md-6 text-center mt-3">
-      <span>Markt 11-15, 17268 Templin, Brandenburg</span>
+      <span>Markt 11-12, 17268 Templin, Brandenburg</span>
       <p class="text-small mt-1">
         © 2026 INKWELL FINE JEWELRY. All Rights Reserved.
       </p>

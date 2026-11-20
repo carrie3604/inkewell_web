@@ -18,7 +18,7 @@ import Footer from "./Footer.vue";
         <div class="row justify-content-center g-4">
           <div class="col-12 col-md-3 text-center">
             <h3 class="contact-title">Visit Our Boutique</h3>
-            <p class="contact-text">Markt 11-15, 17268 Templin, Brandenburg</p>
+            <p class="contact-text">Markt 11-12, 17268 Templin, Brandenburg</p>
           </div>
 
           <div class="col-12 col-md-3 text-center">
@@ -31,8 +31,8 @@ import Footer from "./Footer.vue";
           <div class="col-12 col-md-3 text-center">
             <h3 class="contact-title">Opening Hours</h3>
             <p class="contact-text">
-              Daily: 9:00 AM – 9:00 PM <br />
-              Closed on the 1st of each month
+              Mon–Sat: 9:00 AM – 6:00 PM <br />
+              Closed on Sundays
             </p>
           </div>
 

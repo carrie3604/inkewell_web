@@ -34,7 +34,7 @@
       rgba(26, 5, 46, 0.5) 0%,
       rgba(26, 5, 46, 0.75) 100%
     ),
-    url("/banner-hero.jpg");
+    url("/aboutUs/purple.jpg");
   background-repeat: no-repeat;
   background-position: center 50%;
   background-size: cover;
