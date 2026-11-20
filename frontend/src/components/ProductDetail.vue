@@ -113,17 +113,25 @@ const amount = ref(1);
               id="qty"
               class="amount-select form-select w-auto mb-4"
               v-model.number="amount"
+              disabled
             >
-              <option v-for="n in 5" :key="n" :value="n">{{ n }}</option>
+              <option v-for="n in 5" :key="n" :value="n">
+                {{ n }}
+              </option>
             </select>
 
-            <div class="d-flex flex-column flex-sm-row gap-2">
-              <button
-                class="btn btn-outline-warning text-uppercase btn-sm py-2 px-4"
-                @click="goToCheckout()"
-              >
-                Proceed to Checkout
-              </button>
+            <div class="w-50">
+              <div class="not-allowed">
+                <button
+                  class="w-100 btn btn-outline-warning text-uppercase btn-sm py-2 px-4"
+                  disabled
+                >
+                  Proceed to Checkout
+                </button>
+              </div>
+              <div class="small text-center mt-2" style="color: #d4af37">
+                Back in stock soon...
+              </div>
             </div>
           </div>
         </div>
@@ -178,5 +186,17 @@ const amount = ref(1);
   border-radius: 6px;
   min-width: 90px;
   background-color: #dfdad4;
+}
+
+.amount-select:disabled {
+  background-color: #8c8395;
+  color: #3b3640;
+  border-color: #6f6a75;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.not-allowed {
+  cursor: not-allowed;
 }
 </style>
