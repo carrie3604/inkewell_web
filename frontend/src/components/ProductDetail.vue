@@ -1,10 +1,11 @@
 <script setup>
 import Header from "./Header.vue";
-import * as tjc from "../tjc.js";
+import * as ikw from "../ikw.js";
 import { setPageMeta } from "../seo.js";
 import axios from "axios";
 import { useRoute, useRouter } from "vue-router";
 import { ref, onMounted } from "vue";
+import Footer from "./Footer.vue";
 
 const route = useRoute();
 const router = useRouter();
@@ -44,121 +45,118 @@ const goToCheckout = () => {
   router.push({ name: "home" });
 };
 
-const props = defineProps({
-  amount: Number,
-});
-
-const emit = defineEmits(["close", "updateAmount"]);
+const amount = ref(1);
 </script>
 
 <template>
   <main>
     <Header></Header>
+    <div class="bg-royal-purple text-white py-5 min-vh-100">
+      <div class="container">
+        <a
+          href="#"
+          class="btn btn-outline-warning text-decoration-none small"
+          @click.prevent="router.back()"
+        >
+          &larr; Continue Shopping
+        </a>
 
-    <div class="cart-container">
-      <div>
-        <h2>Shopping Cart</h2>
-
-        <div class="text-center">
-          <img class="cart-img" :src="product.imageUrl" alt="Product image" />
-        </div>
-
-        <div class="product-info row mt-3">
-          <div class="col-8">
-            <div class="row">
-              <span class="product-title">
-                {{ product.name }}
-              </span>
-              <span class="product-desc">
-                {{ product.description }}
-              </span>
-            </div>
-          </div>
-
-          <div class="col-4">
-            <div class="row">
-              <span class="price-tag col-12 text-end">
-                $ {{ tjc.formatPrice(product.price) }}
-              </span>
-
-              <div class="col-12">
-                <select
-                  class="amount-select w-100"
-                  :value="amount"
-                  @change="$emit('updateAmount', Number($event.target.value))"
-                >
-                  <option v-for="n in 5" :key="n" :value="n">
-                    Quantity: {{ n }}
-                  </option>
-                </select>
-              </div>
-            </div>
+        <div v-if="loading" class="text-center my-5 py-5">
+          <div class="spinner-border text-warning" role="status">
+            <span class="visually-hidden">Loading...</span>
           </div>
         </div>
-      </div>
 
-      <div class="row mt-3">
-        <div class="col-6">
-          <button
-            class="btn btn-outline-warning w-100 text-uppercase tracking-wide btn-sm py-2"
-            @click="$emit('close')"
-          >
-            Continue Shopping
-          </button>
+        <div
+          v-else-if="error"
+          class="alert bg-dark border-danger text-danger text-center my-4"
+          role="alert"
+        >
+          {{ error }}
         </div>
 
-        <div class="col-6">
-          <button
-            class="btn btn-outline-warning w-100 text-uppercase tracking-wide btn-sm py-2"
-            @click="goToCheckout()"
-          >
-            Proceed to Checkout
-          </button>
+        <div v-else class="row g-5 mt-3 align-items-start">
+          <!-- Image -->
+          <div class="col-12 col-md-6 text-center">
+            <img
+              class="product-img"
+              :src="product.imageUrl"
+              :alt="product.name"
+            />
+          </div>
+
+          <!-- Details -->
+          <div class="col-12 col-md-6">
+            <h2 class="product-title fw-light">{{ product.name }}</h2>
+
+            <div class="gold-line my-3"></div>
+
+            <p class="product-price">$ {{ ikw.formatPrice(product.price) }}</p>
+
+            <p class="product-desc">{{ product.description }}</p>
+
+            <label for="qty" class="small text-uppercase mb-1">Quantity</label>
+            <select
+              id="qty"
+              class="amount-select form-select w-auto mb-4"
+              v-model.number="amount"
+            >
+              <option v-for="n in 5" :key="n" :value="n">{{ n }}</option>
+            </select>
+
+            <div class="d-flex flex-column flex-sm-row gap-2">
+              <button
+                class="btn btn-outline-warning text-uppercase btn-sm py-2 px-4"
+                @click="goToCheckout()"
+              >
+                Proceed to Checkout
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
+    <Footer></Footer>
   </main>
 </template>
 
-<style lang="scss">
-.cart-container {
-  background: #121212;
-  color: white;
-  padding: 20px;
-  border: 1px solid #d4af37;
-  z-index: 1000;
-
-  .cart-img {
-    width: 100%;
-    max-width: 350px;
-    aspect-ratio: 1 / 1;
-    height: auto;
-  }
-
-  .product-info {
-    .product-title {
-      font-size: 1rem;
-      margin: 0 0 8px 0;
-    }
-  }
-
-  .product-desc {
-    font-size: 0.9rem;
-    color: #aaa;
-    margin: 0 0 12px 0;
-    line-height: 1.4;
-  }
-
-  .price-tag {
-    font-size: 1.3rem;
-    font-weight: bold;
-    color: #d4af37;
-    margin-bottom: 16px;
-  }
+<style scoped lang="scss">
+.bg-royal-purple {
+  background-color: #1a052e;
 }
 
-select.amount-select {
+.product-img {
+  width: 100%;
+  max-width: 450px;
+  object-fit: contain;
+}
+
+.product-title {
+  color: #ebbf3a;
+  font-size: 1.75rem;
+}
+
+.gold-line {
+  width: 50px;
+  height: 1px;
+  background-color: #d4af37;
+}
+
+.product-price {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #d4af37;
+}
+
+.product-desc {
+  color: #bbb;
+  line-height: 1.6;
+}
+
+.amount-select {
   cursor: pointer;
   border-radius: 6px;
+  min-width: 90px;
+  background-color: #dfdad4;
 }
 </style>

@@ -119,7 +119,7 @@ const pillars = [
         </p>
 
         <a
-          href="https://www.facebook.com/TJCJEWELLERY/"
+          href="https://www.facebook.com/IKWJEWELLERY/"
           target="_blank"
           rel="noopener"
           class="btn btn-outline-warning closing-btn"

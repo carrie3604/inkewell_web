@@ -40,7 +40,7 @@ import Footer from "./Footer.vue";
             <h3 class="contact-title">Follow Us</h3>
             <div class="d-flex justify-content-center gap-3">
               <a
-                href="https://www.facebook.com/TJCJEWELLERY/"
+                href="https://www.facebook.com/IKWJEWELLERY/"
                 target="_blank"
                 rel="noopener"
                 class="social-icon"
@@ -78,7 +78,7 @@ import Footer from "./Footer.vue";
               </a>
 
               <a
-                href="https://www.instagram.com/tjcjewellery"
+                href="https://www.instagram.com/ikwjewellery"
                 target="_blank"
                 rel="noopener"
                 class="social-icon"

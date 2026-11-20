@@ -140,7 +140,7 @@ onMounted(async () => {
 
                 <p class="card-text small mb-3 text-truncate-2">
                   <span v-if="item.caratWeight" class="me-2">
-                    {{ item.caratWeight }} ct
+                    {{ item.caratWeight }}
                   </span>
 
                   <span

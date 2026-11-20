@@ -3,7 +3,6 @@ import axios from "axios";
 import { useRoute, useRouter } from "vue-router";
 import { ref, onMounted, onUnmounted, watch } from "vue";
 import Header from "./Header.vue";
-import * as tjc from "../tjc.js";
 import { setPageMeta } from "../seo.js";
 
 const route = useRoute();
@@ -134,13 +133,26 @@ watch(
                   class="card-body d-flex flex-column justify-content-between p-4"
                 >
                   <div>
-                    <h6 class="card-title fw-normal mb-2">{{ item.name }}</h6>
+                    <h6 class="card-title fw-normal mb-2">
+                      <router-link
+                        :to="{ name: 'product', params: { id: item.id } }"
+                        class="text-decoration-none card-title"
+                      >
+                        {{ item.name }}
+                      </router-link>
+                    </h6>
                     <p class="card-text small mb-3 text-truncate-2">
                       {{
                         item.description || "No product description available."
                       }}
                     </p>
                   </div>
+                  <router-link
+                    :to="{ name: 'product', params: { id: item.id } }"
+                    class="btn btn-outline-warning btn-sm mt-3"
+                  >
+                    View Details
+                  </router-link>
                 </div>
               </div>
             </div>
