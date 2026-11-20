@@ -31,6 +31,7 @@ public class Product
     private String name;
     private String description;
     private String imageUrl;
+    private String material;
     private BigDecimal price;
     private int stock;
 
