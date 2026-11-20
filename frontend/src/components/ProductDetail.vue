@@ -78,11 +78,24 @@ const amount = ref(1);
         <div v-else class="row g-5 mt-3 align-items-start">
           <!-- Image -->
           <div class="col-12 col-md-6 text-center">
-            <img
-              class="product-img"
-              :src="product.imageUrl"
-              :alt="product.name"
-            />
+            <div class="image-wrap">
+              <img
+                class="product-img"
+                :src="product.imageUrl"
+                :alt="product.name"
+              />
+              <span
+                v-if="product.material"
+                class="position-absolute top-0 start-0 m-3 badge bg-black border border-warning text-uppercase"
+                style="
+                  color: #d4af37;
+                  border-color: #d4af37 !important;
+                  font-size: 0.75rem;
+                "
+              >
+                {{ product.material }}
+              </span>
+            </div>
           </div>
 
           <!-- Details -->
@@ -125,10 +138,17 @@ const amount = ref(1);
   background-color: #1a052e;
 }
 
-.product-img {
+.image-wrap {
+  position: relative;
+  display: inline-block;
   width: 100%;
   max-width: 450px;
+}
+
+.product-img {
+  width: 100%;
   object-fit: contain;
+  display: block;
 }
 
 .product-title {

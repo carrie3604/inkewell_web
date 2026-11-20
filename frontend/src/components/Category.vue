@@ -128,6 +128,18 @@ watch(
                     style="object-fit: contain"
                   />
                   <span class="zoom-hint">🔍 zoom in</span>
+                  <!-- Material Badge -->
+                  <span
+                    v-if="item.material"
+                    class="position-absolute top-0 start-0 m-3 badge bg-black border border-warning text-uppercase"
+                    style="
+                      color: #d4af37;
+                      border-color: #d4af37 !important;
+                      font-size: 0.75rem;
+                    "
+                  >
+                    {{ item.material }}
+                  </span>
                 </div>
                 <div
                   class="card-body d-flex flex-column justify-content-between p-4"
