@@ -3,7 +3,6 @@ import { createWebHistory, createRouter } from "vue-router";
 import Home from "../components/Home.vue";
 import Category from "../components/Category.vue";
 import ProductDetail from "@/components/ProductDetail.vue";
-import Checkout from "@/components/Checkout.vue";
 import AboutUs from "@/components/AboutUs.vue";
 import Services from "@/components/Services.vue";
 import Contact from "@/components/Contact.vue";
@@ -40,16 +39,6 @@ const routes = [
       title: `Jewelry Collections | ${BRAND}`,
       description:
         "Discover our jewelry collections, featuring gold jewelry, bangles, bracelets, chains, pendants, and rings. Find timeless pieces crafted to be treasured.",
-    },
-  },
-  {
-    path: "/checkout",
-    name: "checkout",
-    component: Checkout,
-    meta: {
-      title: `Checkout | ${BRAND}`,
-      description:
-        "Review your order details and complete your purchase securely with INKWELL Fine Jewelry.",
     },
   },
   {

@@ -27,19 +27,19 @@ const pillars = [
 
     <main class="about-page">
       <!-- Hero -->
-      <section class="hero-section">
+      <section class="about-section">
         <img
           src="/banner_natural.jpg"
           alt="Inkwell Fine Jewelry boutique"
-          class="hero-img"
+          class="about-img"
         />
         <div
-          class="hero-overlay d-flex flex-column justify-content-center align-items-center text-center"
+          class="about-overlay d-flex flex-column justify-content-center align-items-center text-center"
         >
-          <p class="hero-eyebrow">ABOUT INKWELL</p>
-          <h1 class="hero-title">A Commitment That Endures</h1>
+          <p class="about-eyebrow">ABOUT INKWELL</p>
+          <h1 class="about-title">A Commitment That Endures</h1>
           <div class="gold-divider mx-auto my-3"></div>
-          <p class="hero-subtitle">The Inkwell Story</p>
+          <p class="about-subtitle">The Inkwell Story</p>
         </div>
       </section>
 
@@ -162,22 +162,22 @@ const pillars = [
   color: #1a052e;
 }
 
-/* Hero */
-.hero-section {
+/* about */
+.about-section {
   position: relative;
   height: 60vh;
   min-height: 380px;
   overflow: hidden;
 }
 
-.hero-img {
+.about-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
 }
 
-.hero-overlay {
+.about-overlay {
   position: absolute;
   inset: 0;
   height: 100%;
@@ -189,20 +189,20 @@ const pillars = [
   padding: 0 1.5rem;
 }
 
-.hero-eyebrow {
+.about-eyebrow {
   color: #d4af37;
   letter-spacing: 4px;
   font-size: 0.85rem;
 }
 
-.hero-title {
+.about-title {
   color: #ffffff;
   font-weight: 300;
   letter-spacing: 2px;
   font-size: 2.25rem;
 }
 
-.hero-subtitle {
+.about-subtitle {
   color: #f0dca0;
   font-size: 1rem;
 }
